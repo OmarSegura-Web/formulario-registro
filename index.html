@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Estudiantes - STEAM</title>
+    <style>
+        /* Estilo rápido y moderno */
+        body { font-family: sans-serif; background: #f0f2f5; display: flex; justify-content: center; padding: 20px; }
+        .card { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); max-width: 500px; width: 100%; }
+        h2 { color: #1a73e8; text-align: center; }
+        .group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #1a73e8; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; margin-top: 10px; }
+        button:hover { background: #1557b0; }
+        #mensaje { margin-top: 15px; text-align: center; font-weight: bold; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Registro Académico</h2>
+    <form id="miFormulario">
+        <div class="group">
+            <label>Nombres</label>
+            <input type="text" name="nombres" required>
+        </div>
+        <div class="group">
+            <label>Apellidos</label>
+            <input type="text" name="apellidos" required>
+        </div>
+        <div class="group">
+            <label>Correo Electrónico</label>
+            <input type="email" name="email" required>
+        </div>
+        <div class="group">
+            <label>Fecha de Nacimiento</label>
+            <input type="date" name="fecha_nac" required>
+        </div>
+        <div class="group">
+            <label>Carrera/Curso</label>
+            <select name="carrera" required>
+                <option value="">Seleccione...</option>
+                <option value="Informatica">Informática</option>
+                <option value="Matematicas">Matemáticas</option>
+                <option value="Fisica">Física</option>
+            </select>
+        </div>
+        <button type="submit" id="btnEnviar">Registrar Estudiante</button>
+    </form>
+    <div id="mensaje"></div>
+</div>
+
+<script>
+    const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbzj_wARx3qVUdiA-6S6nnn4QRG5x_zWuki918KkbY8SriDRNhTeibp9hQnYRV_oHBwheA/exec"; // Asegúrate de poner tu URL aquí
+
+    document.getElementById('miFormulario').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const btn = document.getElementById('btnEnviar');
+        const msg = document.getElementById('mensaje');
+        
+        btn.disabled = true;
+        btn.innerText = "Enviando...";
+
+        const formData = new FormData(this);
+        const params = new URLSearchParams(formData);
+
+        // Usamos el modo 'no-cors' para evitar el bloqueo de Google
+        fetch(URL_SCRIPT, {
+            method: "POST",
+            mode: "no-cors", 
+            body: params
+        })
+        .then(() => {
+            msg.style.display = "block";
+            msg.innerText = "¡Datos enviados! Revisa tu Google Sheets.";
+            msg.style.color = "green";
+            this.reset();
+        })
+        .catch(err => {
+            msg.style.display = "block";
+            msg.innerText = "Error de red.";
+            msg.style.color = "red";
+        })
+        .finally(() => {
+            btn.disabled = false;
+            btn.innerText = "Registrar Estudiante";
+        });
+    });
+</script>
+
+</body>
+</html>
